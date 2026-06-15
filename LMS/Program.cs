@@ -6,12 +6,18 @@ using LMS.Services.implemations;
 using LMS.Services.interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+.AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.ReferenceHandler =
+        ReferenceHandler.IgnoreCycles;
+});
 
 //Enable Model Error 
 builder.Services.Configure<ApiBehaviorOptions>(options =>
@@ -48,8 +54,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-app.UseMiddleware<Exceptionmiddleware>();
+//app.UseMiddleware<Exceptionmiddleware>();
 
 app.UseHttpsRedirection();
 

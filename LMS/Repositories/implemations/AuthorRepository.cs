@@ -16,12 +16,12 @@ namespace LMS.Repositories.implemations
 
         public async Task<IEnumerable<Author>> GetAllAsync()
         {
-            return await _context.Authors.ToListAsync();
+            return await _context.Authors.Include(a => a.Books).ToListAsync();
         }
 
         public async Task<Author?> GetByIdAsync(int id)
         {
-            return await _context.Authors
+            return await _context.Authors.Include(a => a.Books)
                 .FirstOrDefaultAsync(x => x.AuthorId == id);
         }
 
